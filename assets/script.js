@@ -209,44 +209,4 @@
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* ---------- плейлист: 7 треков (без плеера) ---------- */
-  var tracks = [{"id": "6sGIMrtIzQjdzNndVxe397", "title": "So Easy (To Fall In Love)", "artist": "Olivia Dean", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029a336bfb6d40bbd90a507417", "dur": 169}, {"id": "0oA9wBGDY4uyILLg4GymWP", "title": "Tom's Diner", "artist": "AnnenMayKantereit, Giant Rooks", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022186eb1b0b5436f858c0508c", "dur": 269}, {"id": "5odlY52u43F5BjByhxg7wg", "title": "golden hour", "artist": "JVKE", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c2504e80ba2f258697ab2954", "dur": 209}, {"id": "2jHBaZjG5QBfJYz7C8aZj5", "title": "Крылья", "artist": "Nautilus Pompilius", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02844dd65e1fe0b89aa6ce1eb2", "dur": 225}, {"id": "40x5K8xyIWVmSeUrYjj0os", "title": "Lost on You", "artist": "LP", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02af9276f7c7faec1beee16dc8", "dur": 268}, {"id": "5hY09NvKjD3gBQS3qhriXD", "title": "Танцы", "artist": "ssshhhiiittt!", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0267d822f59b9064e7e7dffd3a", "dur": 175}, {"id": "7dSzRotXIy4a4HKXrNTkrI", "title": "Половинка", "artist": "Танцы Минус", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02647974fd979d3498c6148f25", "dur": 170}];
-  var plList = document.getElementById('plList');
-  var plMosaic = document.getElementById('plMosaic');
-  var plSub = document.getElementById('plSub');
-  if (plList){
-    var total = tracks.reduce(function(a, t){ return a + t.dur; }, 0);
-    var mm = Math.floor(total / 60), ss = total % 60;
-    var n = tracks.length;
-    var w = (n % 10 === 1 && n % 100 !== 11) ? 'трек' : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'трека' : 'треков');
-    plSub.textContent = n + ' ' + w + ' · ' + mm + ' мин ' + (ss < 10 ? '0' + ss : ss) + ' сек';
-
-    if (plMosaic){
-      tracks.slice(0, 4).forEach(function(t){
-        var im = document.createElement('img');
-        im.src = t.img; im.alt = ''; im.loading = 'lazy';
-        plMosaic.appendChild(im);
-      });
-    }
-
-    var fmt = function(s){
-      var m = Math.floor(s / 60), r = s % 60;
-      return m + ':' + (r < 10 ? '0' + r : r);
-    };
-
-    tracks.forEach(function(t, i){
-      var row = document.createElement('div');
-      row.className = 'pl-row';
-      row.innerHTML =
-        '<span class="idx">' + (i + 1) + '</span>' +
-        '<img class="cov" alt="" loading="lazy">' +
-        '<span class="tt"><b></b><span></span></span>' +
-        '<span class="dur">' + fmt(t.dur) + '</span>';
-      row.querySelector('.cov').src = t.img;
-      row.querySelector('.tt b').textContent = t.title;
-      row.querySelector('.tt span').textContent = t.artist;
-      plList.appendChild(row);
-    });
-  }
 })();
