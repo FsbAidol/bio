@@ -157,6 +157,17 @@
     }
   });
 
+  /* ---------- копирование Discord ---------- */
+  document.getElementById('copyDiscord').addEventListener('click', function(){
+    var v = this.getAttribute('data-discord');
+    var done = function(){ showToast('aidol11 скопирован'); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(done, function(){ showToast(v); });
+    } else {
+      showToast(v);
+    }
+  });
+
   /* ---------- часы ---------- */
   var clock = document.getElementById('clock');
   function tickClock(){
