@@ -82,7 +82,7 @@
     color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)
   }
   .chip svg{width:13px;height:13px;color:var(--accent)}
-  .chip button,.chip a{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
+  .chip button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
 
   section{padding:42px 0;border-top:1px solid var(--line)}
   h2{display:flex;align-items:center;gap:9px;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:600;margin-bottom:22px}
