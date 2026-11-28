@@ -147,25 +147,42 @@
     toastT = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
   }
 
+  /* ---------- общее копирование с запасным способом ---------- */
+  function copyText(text, okMsg, failMsg){
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? okMsg : failMsg);
+      } catch(e){
+        showToast(failMsg);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- копирование ника ---------- */
   document.getElementById('copyUser').addEventListener('click', function(){
     var v = this.getAttribute('data-user');
-    var done = function(){ showToast('Ник скопирован: ' + v); };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(v).then(done, function(){ showToast(v); });
-    } else {
-      showToast(v);
-    }
+    copyText(v, 'Ник скопирован: ' + v, v);
   });
 
   /* ---------- копирование Discord ---------- */
   document.getElementById('copyDiscord').addEventListener('click', function(){
     var v = this.getAttribute('data-discord');
-    var done = function(){ showToast('aidol11 скопирован'); };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(v).then(done, function(){ showToast(v); });
-    } else {
-      showToast(v);
-    }
+    copyText(v, 'aidol11 скопирован', v);
   });
 
   /* ---------- часы ---------- */
