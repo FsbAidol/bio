@@ -210,7 +210,7 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- плейлист: 9 треков ---------- */
+  /* ---------- плейлист: 7 треков (без плеера) ---------- */
   var tracks = [{"id": "6sGIMrtIzQjdzNndVxe397", "title": "So Easy (To Fall In Love)", "artist": "Olivia Dean", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029a336bfb6d40bbd90a507417", "dur": 169}, {"id": "0oA9wBGDY4uyILLg4GymWP", "title": "Tom's Diner", "artist": "AnnenMayKantereit, Giant Rooks", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022186eb1b0b5436f858c0508c", "dur": 269}, {"id": "5odlY52u43F5BjByhxg7wg", "title": "golden hour", "artist": "JVKE", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c2504e80ba2f258697ab2954", "dur": 209}, {"id": "2jHBaZjG5QBfJYz7C8aZj5", "title": "Крылья", "artist": "Nautilus Pompilius", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02844dd65e1fe0b89aa6ce1eb2", "dur": 225}, {"id": "40x5K8xyIWVmSeUrYjj0os", "title": "Lost on You", "artist": "LP", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02af9276f7c7faec1beee16dc8", "dur": 268}, {"id": "5hY09NvKjD3gBQS3qhriXD", "title": "Танцы", "artist": "ssshhhiiittt!", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0267d822f59b9064e7e7dffd3a", "dur": 175}, {"id": "7dSzRotXIy4a4HKXrNTkrI", "title": "Половинка", "artist": "Танцы Минус", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02647974fd979d3498c6148f25", "dur": 170}];
   var plList = document.getElementById('plList');
   var plMosaic = document.getElementById('plMosaic');
@@ -235,49 +235,17 @@
       return m + ':' + (r < 10 ? '0' + r : r);
     };
 
-    var openRow = null;
     tracks.forEach(function(t, i){
       var row = document.createElement('div');
       row.className = 'pl-row';
-      row.setAttribute('role', 'button');
-      row.setAttribute('tabindex', '0');
       row.innerHTML =
         '<span class="idx">' + (i + 1) + '</span>' +
         '<img class="cov" alt="" loading="lazy">' +
         '<span class="tt"><b></b><span></span></span>' +
-        '<span class="dur">' + fmt(t.dur) + '</span>' +
-        '<span class="pl-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+        '<span class="dur">' + fmt(t.dur) + '</span>';
       row.querySelector('.cov').src = t.img;
       row.querySelector('.tt b').textContent = t.title;
       row.querySelector('.tt span').textContent = t.artist;
-
-      var toggle = function(){
-        if (openRow === row){
-          var p = row.nextElementSibling;
-          if (p && p.classList.contains('pl-player')) p.remove();
-          openRow = null;
-          return;
-        }
-        if (openRow){
-          var old = openRow.nextElementSibling;
-          if (old && old.classList.contains('pl-player')) old.remove();
-        }
-        var box = document.createElement('div');
-        box.className = 'pl-player';
-        var fr = document.createElement('iframe');
-        fr.src = 'https://open.spotify.com/embed/track/' + t.id + '?utm_source=generator&theme=0';
-        fr.title = t.title + ' — ' + t.artist;
-        fr.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-        fr.loading = 'lazy';
-        box.appendChild(fr);
-        row.after(box);
-        openRow = row;
-      };
-
-      row.addEventListener('click', toggle);
-      row.addEventListener('keydown', function(e){
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-      });
       plList.appendChild(row);
     });
   }
