@@ -194,6 +194,12 @@
     copyText(v, 'aidol11 скопирован', v);
   });
 
+  /* ---------- копирование ника друга ---------- */
+  document.getElementById('copyFriend').addEventListener('click', function(){
+    var v = this.getAttribute('data-user');
+    copyText(v, 'Ник скопирован: ' + v, v);
+  });
+
   /* ---------- часы ---------- */
   var clock = document.getElementById('clock');
   function tickClock(){
