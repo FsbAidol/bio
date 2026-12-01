@@ -76,11 +76,20 @@
   }
 
   var mouse = { x: -999, y: -999 };
+  var spot = document.getElementById('spot');
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
   window.addEventListener('pointermove', function(e){
     mouse.x = e.clientX; mouse.y = e.clientY;
-    var spot = document.getElementById('spot');
-    if (spot) spot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
+    if (spot && !coarse) spot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
   });
+
+  // на сенсорных устройствах огонёк следует за прокруткой, а не за нажатием
+  if (spot && coarse){
+    window.addEventListener('scroll', function(){
+      spot.style.transform = 'translate(50%,' + (window.scrollY * 0.4) + 'px) translate(-50%,-50%)';
+    }, { passive: true });
+  }
 
   function draw(){
     ctx.clearRect(0, 0, W, H);
