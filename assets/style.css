@@ -98,9 +98,10 @@
   .friend-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin-top:18px}
   .friend-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}
   .friend-item .av{
-    width:68px;height:68px;border-radius:50%;object-fit:cover;display:block;
+    width:68px;height:68px;border-radius:50%;object-fit:cover;display:block;overflow:hidden;
     border:1px solid var(--line);box-shadow:0 0 0 4px rgba(139,124,246,.07);
   }
+  .friend-item video.av{background:var(--panel)}
   .friend-item h3{margin:0;font-size:13px;color:var(--text)}
   .card.friend{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
   .card.friend .ico{display:none}
