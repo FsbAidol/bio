@@ -55,21 +55,13 @@
   .hero .txt{flex:1 1 330px;min-width:0}
   .ava-wrap{position:relative;flex:0 0 auto}
   .ava{
-    width:168px;height:168px;border-radius:50%;object-fit:cover;display:block;overflow:hidden;
+    width:168px;height:168px;border-radius:50%;object-fit:cover;display:block;
     border:1px solid var(--line);box-shadow:0 0 0 5px rgba(139,124,246,.07),var(--shadow);
     animation:avaBreathe 4s ease-in-out infinite;
   }
   @keyframes avaBreathe{
     0%,100%{transform:scale(1)}
     50%{transform:scale(1.025)}
-  }
-  .ava .eye{
-    transform-box:fill-box;transform-origin:center;
-    animation:eyeBlink 4.2s infinite;
-  }
-  @keyframes eyeBlink{
-    0%,90%,100%{transform:scaleY(1)}
-    95%{transform:scaleY(.06)}
   }
   .ring{position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(139,124,246,.4);animation:spin 26s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
