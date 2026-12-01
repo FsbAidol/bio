@@ -87,7 +87,7 @@
   // на сенсорных устройствах огонёк следует за прокруткой, а не за нажатием
   if (spot && coarse){
     window.addEventListener('scroll', function(){
-      spot.style.transform = 'translate(50%,' + (window.scrollY * 0.4) + 'px) translate(-50%,-50%)';
+      spot.style.transform = 'translate(-50%,' + (window.scrollY * 0.4) + 'px)';
     }, { passive: true });
   }
 
