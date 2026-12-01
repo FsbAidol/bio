@@ -7,7 +7,7 @@
 - `index.html` — разметка
 - `assets/style.css` — стили (тёмная/светлая тема, адаптив)
 - `assets/script.js` — логика: тема, печать текста, фон, часы, терминал
-- `avatar.jpg` — аватар
+- `avatar.mp4` — аватар (видео)
 
 ## Как открыть локально
 
@@ -21,7 +21,7 @@ python3 -m http.server 8000
 ## Как выложить на GitHub Pages
 
 1. Создай репозиторий, например `aidol-site`.
-2. Загрузи туда файлы из этой папки (не саму папку, а её содержимое: `index.html`, `avatar.jpg`, `assets/`).
+2. Загрузи туда файлы из этой папки (не саму папку, а её содержимое: `index.html`, `avatar.mp4`, `assets/`).
 3. В репозитории: Settings → Pages → Source: `Deploy from a branch`, ветка `main`, папка `/ (root)` → Save.
 4. Через минуту сайт откроется по адресу `https://<username>.github.io/aidol-site/`.
 
