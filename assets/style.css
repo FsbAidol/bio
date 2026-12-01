@@ -57,11 +57,11 @@
   .ava{
     width:168px;height:168px;border-radius:50%;object-fit:cover;display:block;
     border:1px solid var(--line);box-shadow:0 0 0 5px rgba(139,124,246,.07),var(--shadow);
-    animation:avaBreathe 4s ease-in-out infinite;
+    animation:avaGlow 4s ease-in-out infinite;
   }
-  @keyframes avaBreathe{
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.025)}
+  @keyframes avaGlow{
+    0%,100%{box-shadow:0 0 0 5px rgba(139,124,246,.07),0 0 16px rgba(139,124,246,.22),var(--shadow)}
+    50%{box-shadow:0 0 0 5px rgba(139,124,246,.07),0 0 36px rgba(139,124,246,.45),var(--shadow)}
   }
   .ring{position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(139,124,246,.4);animation:spin 26s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
